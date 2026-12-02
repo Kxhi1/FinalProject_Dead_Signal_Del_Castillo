@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://l7ydftrnj64d"]
+
+[ext_resource type="Script" uid="uid://bjcxxn2ta7htr" path="res://scripts/story_cutscene.gd" id="1_cs"]
+
+[node name="CutsceneCoreSpire" type="Control" unique_id=1273936931]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cs")
+cutscene_id = "core_spire"
+
+[node name="StepTimer" type="Timer" parent="." unique_id=1699957238]
+one_shot = true
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1051414086]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 1)
+
+[node name="Backdrop" type="Control" parent="." unique_id=428307583]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShotArt" type="TextureRect" parent="Backdrop" unique_id=944152721]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EchoGlow" type="ColorRect" parent="Backdrop" unique_id=564445490]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35, 0.78, 1, 0.08)
+
+[node name="LetterboxTop" type="ColorRect" parent="." unique_id=772951719]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LetterboxBottom" type="ColorRect" parent="." unique_id=699669867]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.92)
+
+[node name="TitleCard" type="CenterContainer" parent="." unique_id=1507492918]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="TitleCard" unique_id=623930400]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="TitleCard/VBox" unique_id=159158117]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.7, 1)
+text = "AREA 3 — THE CORE SPIRE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitleCard/VBox" unique_id=1060544494]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+text = "SOVEREIGN ASCENT"
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1228899333]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -124.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Speaker" type="Label" parent="DialogueBox" unique_id=1257064565]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.86, 1, 1)
+text = "ECHO"
+
+[node name="Line" type="Label" parent="DialogueBox" unique_id=13889369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 38.0
+offset_right = -48.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="DialogueBox" unique_id=1852413866]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -26.0
+offset_right = -24.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+text = "[SPACE / CLICK] NEXT    [ESC] SKIP"
+horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="." unique_id=1090388159]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

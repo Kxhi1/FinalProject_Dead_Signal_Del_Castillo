@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://bqqwdpgk4aahj"]
+
+[ext_resource type="Script" uid="uid://bl3exfmv5wv0p" path="res://scripts/area1_scrapyard.gd" id="1_area"]
+[ext_resource type="PackedScene" uid="uid://drro51nyomvme" path="res://scenes/player/player.tscn" id="8_player"]
+
+[sub_resource type="Gradient" id="g_sky"]
+colors = PackedColorArray(0.13, 0.12, 0.17, 1, 0.52, 0.46, 0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="t_sky"]
+gradient = SubResource("g_sky")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="g_glow"]
+colors = PackedColorArray(0.85, 0.78, 0.82, 0.4, 0.85, 0.78, 0.82, 0)
+
+[sub_resource type="GradientTexture2D" id="t_glow"]
+gradient = SubResource("g_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="g_moon"]
+offsets = PackedFloat32Array(0, 0.9, 1)
+colors = PackedColorArray(0.93, 0.88, 0.82, 1, 0.93, 0.88, 0.82, 1, 0.93, 0.88, 0.82, 0)
+
+[sub_resource type="GradientTexture2D" id="t_moon"]
+gradient = SubResource("g_moon")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="g_fog"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.5, 0.45, 0.55, 0, 0.5, 0.45, 0.55, 0.4, 0.5, 0.45, 0.55, 0)
+
+[sub_resource type="GradientTexture2D" id="t_fog"]
+gradient = SubResource("g_fog")
+width = 8
+height = 128
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="g_blue"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t_blue"]
+gradient = SubResource("g_blue")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Area1Scrapyard" type="Node2D" unique_id=100218044]
+script = ExtResource("1_area")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=656792510]
+color = Color(0.7, 0.68, 0.78, 1)
+
+[node name="MoonLight" type="DirectionalLight2D" parent="." unique_id=275365866]
+color = Color(0.8, 0.82, 1, 1)
+energy = 0.35
+
+[node name="Background" type="ParallaxBackground" parent="." unique_id=1053846332]
+
+[node name="Sky" type="ParallaxLayer" parent="Background" unique_id=502543358]
+motion_scale = Vector2(0, 0)
+
+[node name="SkyGradient" type="TextureRect" parent="Background/Sky" unique_id=1168165163]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("t_sky")
+expand_mode = 1
+
+[node name="MoonGlow" type="TextureRect" parent="Background/Sky" unique_id=829707478]
+offset_left = 640.0
+offset_top = -50.0
+offset_right = 1000.0
+offset_bottom = 310.0
+texture = SubResource("t_glow")
+expand_mode = 1
+
+[node name="Moon" type="TextureRect" parent="Background/Sky" unique_id=1764975348]
+offset_left = 760.0
+offset_top = 50.0
+offset_right = 920.0
+offset_bottom = 210.0
+texture = SubResource("t_moon")
+expand_mode = 1
+
+[node name="FarCity" type="ParallaxLayer" parent="Background" unique_id=656240355]
+motion_scale = Vector2(0.12, 0.05)
+motion_mirroring = Vector2(1100, 0)
+
+[node name="Skyline" type="Polygon2D" parent="Background/FarCity" unique_id=1537289311]
+color = Color(0.3, 0.27, 0.34, 1)
+polygon = PackedVector2Array(0, 648, 0, 440, 36, 440, 40, 380, 46, 250, 52, 380, 60, 380, 60, 420, 110, 420, 112, 350, 130, 350, 132, 300, 140, 200, 148, 300, 150, 350, 170, 350, 172, 430, 230, 430, 236, 380, 250, 380, 256, 330, 262, 380, 270, 380, 272, 440, 330, 440, 336, 300, 344, 150, 352, 300, 356, 440, 430, 440, 432, 390, 470, 390, 474, 340, 500, 340, 504, 390, 520, 390, 522, 430, 600, 430, 604, 360, 612, 230, 620, 360, 624, 430, 700, 430, 702, 380, 740, 380, 744, 310, 752, 170, 760, 310, 764, 380, 790, 380, 792, 440, 880, 440, 886, 400, 900, 400, 904, 340, 912, 340, 916, 400, 940, 400, 944, 440, 1100, 440, 1100, 648)
+
+[node name="MidStructures" type="ParallaxLayer" parent="Background" unique_id=1914221084]
+motion_scale = Vector2(0.3, 0.08)
+motion_mirroring = Vector2(1400, 0)
+
+[node name="DeckA" type="Polygon2D" parent="Background/MidStructures" unique_id=73753309]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(0, 330, 640, 330, 662, 342, 646, 352, 0, 352)
+
+[node name="DeckB" type="Polygon2D" parent="Background/MidStructures" unique_id=958018302]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(770, 352, 790, 336, 774, 330, 1400, 330, 1400, 352)
+
+[node name="PierA" type="Polygon2D" parent="Background/MidStructures" unique_id=1760969518]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(80, 352, 116, 352, 120, 648, 76, 648)
+
+[node name="PierB" type="Polygon2D" parent="Background/MidStructures" unique_id=2142538057]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(280, 352, 316, 352, 320, 648, 276, 648)
+
+[node name="PierC" type="Polygon2D" parent="Background/MidStructures" unique_id=1961005491]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(480, 352, 516, 352, 520, 648, 476, 648)
+
+[node name="TowerA" type="Polygon2D" parent="Background/MidStructures" unique_id=127350590]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(880, 648, 880, 300, 892, 300, 896, 170, 902, 300, 940, 300, 940, 648)
+
+[node name="TowerB" type="Polygon2D" parent="Background/MidStructures" unique_id=522045334]
+color = Color(0.22, 0.2, 0.26, 1)
+polygon = PackedVector2Array(1220, 648, 1220, 360, 1250, 360, 1256, 250, 1262, 360, 1290, 360, 1290, 648)
+
+[node name="NearRuins" type="ParallaxLayer" parent="Background" unique_id=60467183]
+motion_scale = Vector2(0.55, 0.1)
+motion_mirroring = Vector2(1200, 0)
+
+[node name="PillarA" type="Polygon2D" parent="Background/NearRuins" unique_id=946921921]
+color = Color(0.13, 0.12, 0.16, 1)
+polygon = PackedVector2Array(100, 648, 104, 380, 98, 370, 120, 300, 142, 370, 136, 380, 140, 648)
+
+[node name="PillarB" type="Polygon2D" parent="Background/NearRuins" unique_id=391444641]
+color = Color(0.13, 0.12, 0.16, 1)
+polygon = PackedVector2Array(520, 648, 524, 420, 560, 400, 566, 648)
+
+[node name="PillarC" type="Polygon2D" parent="Background/NearRuins" unique_id=764717673]
+color = Color(0.13, 0.12, 0.16, 1)
+polygon = PackedVector2Array(900, 648, 906, 350, 896, 336, 918, 260, 940, 336, 930, 350, 936, 648)
+
+[node name="Chain" type="Line2D" parent="Background/NearRuins" unique_id=518362845]
+points = PackedVector2Array(142, 372, 300, 436, 520, 424)
+width = 2.0
+default_color = Color(0.13, 0.12, 0.16, 1)
+
+[node name="Cloth" type="Polygon2D" parent="Background/NearRuins" unique_id=693769446]
+color = Color(0.35, 0.08, 0.1, 1)
+polygon = PackedVector2Array(944, 300, 964, 300, 964, 380, 954, 368, 944, 380)
+
+[node name="FogLayer" type="ParallaxLayer" parent="Background" unique_id=543399738]
+motion_scale = Vector2(0.7, 0)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="Fog" type="TextureRect" parent="Background/FogLayer" unique_id=404441227]
+offset_top = 330.0
+offset_right = 1152.0
+offset_bottom = 560.0
+texture = SubResource("t_fog")
+expand_mode = 1
+
+[node name="Sections" type="Node2D" parent="." unique_id=521837195]
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=408060194]
+
+[node name="Player" parent="Gameplay" unique_id=1874088457 instance=ExtResource("8_player")]
+
+[node name="Actors" type="Node2D" parent="." unique_id=52135886]
+
+[node name="Echo" type="Node2D" parent="Actors" unique_id=1584111790]
+position = Vector2(330, 500)
+
+[node name="Body" type="Polygon2D" parent="Actors/Echo" unique_id=630867154]
+color = Color(0.55, 0.8, 1, 0.5)
+polygon = PackedVector2Array(-4, -54, 4, -54, 5, -47, -5, -47, -8, -44, 8, -44, 9, -24, 5, -2, -5, -2, -9, -24)
+
+[node name="Scan1" type="Line2D" parent="Actors/Echo" unique_id=1224813339]
+points = PackedVector2Array(-10, -38, 10, -38)
+width = 1.0
+default_color = Color(0.1, 0.2, 0.35, 0.7)
+
+[node name="Scan2" type="Line2D" parent="Actors/Echo" unique_id=487537547]
+points = PackedVector2Array(-10, -28, 10, -28)
+width = 1.0
+default_color = Color(0.1, 0.2, 0.35, 0.7)
+
+[node name="Scan3" type="Line2D" parent="Actors/Echo" unique_id=1134794094]
+points = PackedVector2Array(-10, -18, 10, -18)
+width = 1.0
+default_color = Color(0.1, 0.2, 0.35, 0.7)
+
+[node name="Glitch" type="CPUParticles2D" parent="Actors/Echo" unique_id=1712524285]
+position = Vector2(0, -26)
+amount = 14
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(9, 26)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 28.0
+scale_amount_max = 2.5
+color = Color(0.6, 0.85, 1, 0.85)
+
+[node name="Glow" type="PointLight2D" parent="Actors/Echo" unique_id=76993454]
+position = Vector2(0, -28)
+color = Color(0.55, 0.8, 1, 1)
+energy = 0.7
+texture = SubResource("t_blue")
+texture_scale = 1.4
+
+[node name="Foreground" type="ParallaxBackground" parent="." unique_id=72891874]
+layer = 3
+
+[node name="FgLayer" type="ParallaxLayer" parent="Foreground" unique_id=1350851966]
+motion_scale = Vector2(1.25, 0)
+motion_mirroring = Vector2(1400, 0)
+
+[node name="Rubble" type="Polygon2D" parent="Foreground/FgLayer" unique_id=1132190215]
+color = Color(0.05, 0.05, 0.07, 0.95)
+polygon = PackedVector2Array(0, 648, 0, 610, 80, 596, 140, 616, 260, 590, 330, 620, 480, 600, 600, 626, 760, 596, 900, 618, 1040, 592, 1150, 612, 1250, 598, 1400, 610, 1400, 648)
+
+[node name="FgCableA" type="Line2D" parent="Foreground/FgLayer" unique_id=618872196]
+points = PackedVector2Array(200, 0, 206, 70, 196, 130)
+width = 3.0
+default_color = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="FgCableB" type="Line2D" parent="Foreground/FgLayer" unique_id=1548929004]
+points = PackedVector2Array(700, 0, 692, 90, 702, 170)
+width = 3.0
+default_color = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="FgCableC" type="Line2D" parent="Foreground/FgLayer" unique_id=2003557189]
+points = PackedVector2Array(1100, 0, 1106, 60, 1098, 110)
+width = 3.0
+default_color = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="FgFogLayer" type="ParallaxLayer" parent="Foreground" unique_id=225389797]
+motion_scale = Vector2(1.5, 0)
+motion_mirroring = Vector2(1152, 0)
+
+[node name="FgFog" type="TextureRect" parent="Foreground/FgFogLayer" unique_id=1341048139]
+offset_top = 440.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = SubResource("t_fog")
+expand_mode = 1
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=563656224]
+layer = 60
+
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=1433302863]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

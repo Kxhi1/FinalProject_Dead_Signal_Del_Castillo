@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://b0cwfux2tm8y6"]
+
+[ext_resource type="Script" uid="uid://cd2p1gacfmstt" path="res://scripts/cutscene_awakening.gd" id="1_cs"]
+[ext_resource type="Texture2D" uid="uid://l0o1dj87ig7d" path="res://assets/cutscenes/cs1_awakening_wide.png" id="2_wide"]
+
+[node name="CutsceneAwakening" type="Control" unique_id=1108852970]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cs")
+
+[node name="StepTimer" type="Timer" parent="." unique_id=1056019663]
+one_shot = true
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1330081452]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.03, 1)
+
+[node name="Backdrop" type="Control" parent="." unique_id=1683196565]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShotArt" type="TextureRect" parent="Backdrop" unique_id=1096933485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+texture = ExtResource("2_wide")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EchoGlow" type="ColorRect" parent="Backdrop" unique_id=1794828895]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.35, 0.78, 1, 0.06)
+
+[node name="VisorOverlay" type="Control" parent="." unique_id=1499811182]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Blackout" type="ColorRect" parent="VisorOverlay" unique_id=16963497]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SlitGlow" type="ColorRect" parent="VisorOverlay" unique_id=2080844969]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -12.0
+offset_right = 160.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.75, 1, 0.35)
+
+[node name="Slit" type="ColorRect" parent="VisorOverlay" unique_id=885822330]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -4.0
+offset_right = 120.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.75, 0.95, 1, 1)
+
+[node name="LetterboxTop" type="ColorRect" parent="." unique_id=975002107]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LetterboxBottom" type="ColorRect" parent="." unique_id=1816889318]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.92)
+
+[node name="TitleCard" type="CenterContainer" parent="." unique_id=1240178038]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TitleCard" unique_id=1392314775]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="TitleCard/VBox" unique_id=2055652193]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 48
+text = "ECHO PROTOCOL"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="TitleCard/VBox" unique_id=430047643]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "LEVEL 1 — THE SCRAPYARD"
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="Control" parent="." unique_id=2120305967]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -124.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Speaker" type="Label" parent="DialogueBox" unique_id=619693147]
+layout_mode = 1
+offset_left = 48.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.55, 0.86, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "ECHO"
+
+[node name="Line" type="Label" parent="DialogueBox" unique_id=749803904]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 38.0
+offset_right = -48.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="DialogueBox" unique_id=134295448]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -26.0
+offset_right = -24.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.55, 0.6, 0.68, 1)
+theme_override_font_sizes/font_size = 12
+text = "[SPACE / CLICK] NEXT    [ESC] SKIP"
+horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="." unique_id=2045130145]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

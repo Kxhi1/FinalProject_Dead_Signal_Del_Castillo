@@ -1,0 +1,484 @@
+[gd_scene format=3 uid="uid://dc60vrc8rmn0c"]
+
+[ext_resource type="Script" uid="uid://bq84le7easfhc" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://cklu8kt5s5n4a" path="res://assets/ui/menu_bg.png" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_disabled"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05, 0.06, 0.08, 0.68)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.27, 0.22, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_sel"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.16, 0.22, 0.97)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.92, 0.74, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.25, 0.7, 0.85, 0.35)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="sb_btn_normal"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.07, 0.08, 0.11, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.58, 0.46, 0.3, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_color = Color(0.9, 0.88, 0.82, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.48, 0.5)
+Button/colors/font_focus_color = Color(1, 0.96, 0.84, 1)
+Button/colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+Button/colors/font_pressed_color = Color(0.65, 0.94, 1, 1)
+Button/font_sizes/font_size = 30
+Button/styles/disabled = SubResource("sb_btn_disabled")
+Button/styles/focus = SubResource("sb_btn_sel")
+Button/styles/hover = SubResource("sb_btn_sel")
+Button/styles/normal = SubResource("sb_btn_normal")
+Button/styles/pressed = SubResource("sb_btn_sel")
+Label/colors/font_color = Color(0.92, 0.94, 0.97, 1)
+
+[sub_resource type="StyleBoxFlat" id="sb_slot"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.09, 0.11, 0.15, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.52, 0.62, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_slot_sel"]
+content_margin_left = 24.0
+content_margin_right = 24.0
+bg_color = Color(0.14, 0.19, 0.26, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.86, 0.96, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_del"]
+bg_color = Color(0.14, 0.06, 0.07, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.28, 0.28, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_del_sel"]
+bg_color = Color(0.26, 0.09, 0.1, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.96, 0.42, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_del_disabled"]
+bg_color = Color(0.06, 0.06, 0.08, 0.45)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.25, 0.28, 0.35)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_modal"]
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.07, 0.09, 0.13, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.75, 0.35, 0.35, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.85)
+shadow_size = 18
+
+[node name="Menu" type="Control" unique_id=86004066]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_menu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1649586729]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="." unique_id=1785473899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.06, 0.22)
+
+[node name="Title" type="Label" parent="." unique_id=982373300]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -225.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.78, 0.93, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_colors/font_outline_color = Color(0.04, 0.07, 0.12, 0.98)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 84
+text = "DEAD SIGNAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressAny" type="Label" parent="." unique_id=74404303]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 80.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.85, 0.92, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "PRESS ANY BUTTON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="VBoxContainer" parent="." unique_id=596666558]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -45.0
+offset_right = 210.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Continue" type="Button" parent="MainMenu" unique_id=1984651487]
+custom_minimum_size = Vector2(420, 68)
+layout_mode = 2
+disabled = true
+text = "Continue"
+
+[node name="NewGame" type="Button" parent="MainMenu" unique_id=1567100582]
+custom_minimum_size = Vector2(420, 68)
+layout_mode = 2
+text = "New Game"
+
+[node name="Exit" type="Button" parent="MainMenu" unique_id=878713309]
+custom_minimum_size = Vector2(420, 68)
+layout_mode = 2
+text = "Exit"
+
+[node name="SaveSelect" type="Control" parent="." unique_id=1831064407]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Header" type="Label" parent="SaveSelect" unique_id=419426411]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 28.0
+offset_right = 600.0
+offset_bottom = 100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 56
+text = "NEW GAME"
+
+[node name="BackBtn" type="Button" parent="SaveSelect" unique_id=2103247271]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 34.0
+offset_right = -48.0
+offset_bottom = 92.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "BACK"
+
+[node name="Slots" type="VBoxContainer" parent="SaveSelect" unique_id=118907115]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.2
+anchor_right = 0.92
+anchor_bottom = 0.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Row1" type="HBoxContainer" parent="SaveSelect/Slots" unique_id=1274406482]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Slot1" type="Button" parent="SaveSelect/Slots/Row1" unique_id=1323313750]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("sb_slot")
+theme_override_styles/pressed = SubResource("sb_slot_sel")
+theme_override_styles/hover = SubResource("sb_slot_sel")
+theme_override_styles/disabled = SubResource("sb_slot")
+theme_override_styles/focus = SubResource("sb_slot_sel")
+text = "Save Data 1
+-"
+alignment = 0
+
+[node name="Delete1" type="Button" parent="SaveSelect/Slots/Row1" unique_id=1061451748]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("sb_del")
+theme_override_styles/pressed = SubResource("sb_del_sel")
+theme_override_styles/hover = SubResource("sb_del_sel")
+theme_override_styles/disabled = SubResource("sb_del_disabled")
+theme_override_styles/focus = SubResource("sb_del_sel")
+text = "DELETE"
+
+[node name="Row2" type="HBoxContainer" parent="SaveSelect/Slots" unique_id=459282276]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Slot2" type="Button" parent="SaveSelect/Slots/Row2" unique_id=325835810]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("sb_slot")
+theme_override_styles/pressed = SubResource("sb_slot_sel")
+theme_override_styles/hover = SubResource("sb_slot_sel")
+theme_override_styles/disabled = SubResource("sb_slot")
+theme_override_styles/focus = SubResource("sb_slot_sel")
+text = "Save Data 2
+-"
+alignment = 0
+
+[node name="Delete2" type="Button" parent="SaveSelect/Slots/Row2" unique_id=1938564515]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("sb_del")
+theme_override_styles/pressed = SubResource("sb_del_sel")
+theme_override_styles/hover = SubResource("sb_del_sel")
+theme_override_styles/disabled = SubResource("sb_del_disabled")
+theme_override_styles/focus = SubResource("sb_del_sel")
+text = "DELETE"
+
+[node name="Row3" type="HBoxContainer" parent="SaveSelect/Slots" unique_id=975388051]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Slot3" type="Button" parent="SaveSelect/Slots/Row3" unique_id=276418566]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("sb_slot")
+theme_override_styles/pressed = SubResource("sb_slot_sel")
+theme_override_styles/hover = SubResource("sb_slot_sel")
+theme_override_styles/disabled = SubResource("sb_slot")
+theme_override_styles/focus = SubResource("sb_slot_sel")
+text = "Save Data 3
+-"
+alignment = 0
+
+[node name="Delete3" type="Button" parent="SaveSelect/Slots/Row3" unique_id=2047698451]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("sb_del")
+theme_override_styles/pressed = SubResource("sb_del_sel")
+theme_override_styles/hover = SubResource("sb_del_sel")
+theme_override_styles/disabled = SubResource("sb_del_disabled")
+theme_override_styles/focus = SubResource("sb_del_sel")
+text = "DELETE"
+
+[node name="HintLine" type="ColorRect" parent="SaveSelect" unique_id=824428413]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -64.0
+offset_right = -48.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.55, 0.65, 0.78, 0.6)
+
+[node name="Hint" type="Label" parent="SaveSelect" unique_id=1993061337]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -52.0
+offset_right = -48.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Select a save slot to begin a new game.      Esc / B: Back"
+vertical_alignment = 1
+
+[node name="ConfirmDelete" type="ColorRect" parent="SaveSelect" unique_id=2115100683]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="SaveSelect/ConfirmDelete" unique_id=110407985]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -120.0
+offset_right = 260.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("sb_modal")
+
+[node name="VBox" type="VBoxContainer" parent="SaveSelect/ConfirmDelete/Panel" unique_id=1838736949]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Message" type="Label" parent="SaveSelect/ConfirmDelete/Panel/VBox" unique_id=457838180]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Delete Save Data 1?
+This cannot be undone."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="SaveSelect/ConfirmDelete/Panel/VBox" unique_id=125124637]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ConfirmYes" type="Button" parent="SaveSelect/ConfirmDelete/Panel/VBox/Buttons" unique_id=408745992]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("sb_del")
+theme_override_styles/pressed = SubResource("sb_del_sel")
+theme_override_styles/hover = SubResource("sb_del_sel")
+theme_override_styles/focus = SubResource("sb_del_sel")
+text = "DELETE"
+
+[node name="ConfirmNo" type="Button" parent="SaveSelect/ConfirmDelete/Panel/VBox/Buttons" unique_id=850477651]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "CANCEL"

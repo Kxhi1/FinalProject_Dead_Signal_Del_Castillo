@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local editor / plugin / OS temp & cache files
+.summer/
+*.bak
+*.tmp
+*.orig
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://dornlhdmx1hj"]
+
+[ext_resource type="Script" uid="uid://dl80vi0ayw62q" path="res://scripts/section.gd" id="1_sec"]
+[ext_resource type="Script" uid="uid://e468qsetev0x" path="res://scripts/section_exit.gd" id="2_exit"]
+[ext_resource type="Texture2D" uid="uid://bbr6p2dd2yk8g" path="res://assets/area2/section_6_boss_arena_bg.png" id="3_bg"]
+[ext_resource type="Script" uid="uid://57lypeiruh4e" path="res://scripts/memory_console.gd" id="4_mem"]
+
+[sub_resource type="RectangleShape2D" id="r_main_floor"]
+size = Vector2(1640, 166)
+
+[sub_resource type="RectangleShape2D" id="r_wall"]
+size = Vector2(60, 920)
+
+[sub_resource type="RectangleShape2D" id="r_ceil"]
+size = Vector2(1640, 60)
+
+[sub_resource type="Gradient" id="g_console"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t_console"]
+gradient = SubResource("g_console")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_left"]
+size = Vector2(50, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(24, 220)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_right"]
+size = Vector2(70, 220)
+
+[node name="Section6BossArena" type="Node2D" unique_id=141598909]
+script = ExtResource("1_sec")
+section_id = "section_8"
+display_name = "Command Plaza — Null Warden"
+camera_limits = Rect2i(0, 0, 1600, 900)
+
+[node name="Props" type="Node2D" parent="." unique_id=311507041]
+z_index = -1
+
+[node name="BgArt" type="Sprite2D" parent="Props" unique_id=383802720]
+z_index = -2
+texture = ExtResource("3_bg")
+centered = false
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=1638597613]
+
+[node name="MainFloor" type="StaticBody2D" parent="Gameplay" unique_id=2104771436]
+position = Vector2(0, 696)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/MainFloor" unique_id=273859383]
+position = Vector2(800, 137)
+shape = SubResource("r_main_floor")
+
+[node name="WallLeft" type="StaticBody2D" parent="Gameplay" unique_id=880822548]
+position = Vector2(-40, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallLeft" unique_id=170098496]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="Gameplay" unique_id=1690711907]
+position = Vector2(1580, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallRight" unique_id=614259656]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="Ceiling" type="StaticBody2D" parent="Gameplay" unique_id=1717785089]
+position = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/Ceiling" unique_id=1723397896]
+position = Vector2(800, 30)
+shape = SubResource("r_ceil")
+
+[node name="Actors" type="Node2D" parent="." unique_id=1549655595]
+
+[node name="MemoryConsole" type="Area2D" parent="Actors" unique_id=903363794]
+position = Vector2(1380, 696)
+script = ExtResource("4_mem")
+
+[node name="Glow" type="PointLight2D" parent="Actors/MemoryConsole" unique_id=126668114]
+position = Vector2(0, -40)
+color = Color(0.55, 0.85, 1, 1)
+energy = 1.2
+texture = SubResource("t_console")
+texture_scale = 2.0
+
+[node name="Exits" type="Node2D" parent="." unique_id=1886111747]
+
+[node name="ExitLeft" type="Area2D" parent="Exits" unique_id=1275378203]
+position = Vector2(25, 600)
+script = ExtResource("2_exit")
+target_section = "section_7"
+target_entry = "from_right"
+edge_side = -1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft" unique_id=733586236]
+position = Vector2(0, 39)
+shape = SubResource("rect_exit_left")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitLeft" unique_id=56957184]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft/Blocker" unique_id=875002961]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="ExitRight" type="Area2D" parent="Exits" unique_id=845383767]
+position = Vector2(1540, 600)
+script = ExtResource("2_exit")
+target_entry = "core_spire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight" unique_id=1400934132]
+position = Vector2(0, 38)
+shape = SubResource("rect_exit_right")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitRight" unique_id=1452332438]
+position = Vector2(40, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight/Blocker" unique_id=392742888]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="Entries" type="Node2D" parent="." unique_id=886266683]
+
+[node name="from_left" type="Marker2D" parent="Entries" unique_id=941050040]
+position = Vector2(90, 696)
+
+[node name="from_right" type="Marker2D" parent="Entries" unique_id=1710795554]
+position = Vector2(1460, 696)
+
+[node name="Markers" type="Node2D" parent="." unique_id=713072894]
+
+[node name="BossSpawn" type="Marker2D" parent="Markers" unique_id=1973564050 groups=["enemy_spawn"]]
+position = Vector2(960, 696)
+metadata/enemy_type = "null_warden"

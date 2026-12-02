@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bjt185kyqr0iu"]
+
+[ext_resource type="Script" uid="uid://dl80vi0ayw62q" path="res://scripts/section.gd" id="1_sec"]
+[ext_resource type="Script" uid="uid://e468qsetev0x" path="res://scripts/section_exit.gd" id="2_exit"]
+[ext_resource type="Texture2D" uid="uid://cq1glg3p4vyhv" path="res://assets/area1/wake_site_bg_clean.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://cixk536t4eqx7" path="res://assets/area1/corridor_right_clean.png" id="4_corr"]
+[ext_resource type="Texture2D" uid="uid://038ad5h4nnqo" path="res://assets/area1/subfloor_deck_seamless.png" id="5_subfloor"]
+[ext_resource type="Texture2D" uid="uid://nc84sl0bt1co" path="res://assets/area1/ceiling_strip.png" id="6_ceil"]
+
+[sub_resource type="Gradient" id="g_term"]
+colors = PackedColorArray(0.25, 0.95, 0.45, 0.6, 0.2, 0.85, 0.4, 0)
+
+[sub_resource type="GradientTexture2D" id="t_term"]
+gradient = SubResource("g_term")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="g_spot"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.94, 0.72, 1, 0.92, 0.82, 0.58, 0.45, 0.75, 0.68, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="t_spot"]
+gradient = SubResource("g_spot")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="r_floor"]
+size = Vector2(2100, 135)
+
+[sub_resource type="RectangleShape2D" id="r_wall"]
+size = Vector2(60, 820)
+
+[sub_resource type="RectangleShape2D" id="r_ceil"]
+size = Vector2(2100, 60)
+
+[sub_resource type="RectangleShape2D" id="rect_exit"]
+size = Vector2(85, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_invhy"]
+size = Vector2(24, 220)
+
+[node name="Section1WakeSite" type="Node2D" unique_id=452266737]
+script = ExtResource("1_sec")
+section_id = "section_1"
+display_name = "The Awakening"
+camera_limits = Rect2i(0, 0, 2000, 783)
+
+[node name="Props" type="Node2D" parent="." unique_id=1543771719]
+z_index = -1
+
+[node name="UndergroundDarkBackdrop" type="Polygon2D" parent="Props" unique_id=530732141]
+z_index = -5
+color = Color(0.05, 0.04, 0.06, 1)
+polygon = PackedVector2Array(-100, -50, 2150, -50, 2150, 850, -100, 850)
+
+[node name="CeilingTopCapLeft" type="Sprite2D" parent="Props" unique_id=1499758794]
+modulate = Color(0.6, 0.58, 0.62, 1)
+z_index = -3
+texture = ExtResource("6_ceil")
+centered = false
+flip_v = true
+
+[node name="CeilingTopCapRight" type="Sprite2D" parent="Props" unique_id=888355784]
+modulate = Color(0.6, 0.58, 0.62, 1)
+z_index = -3
+position = Vector2(1024, 0)
+texture = ExtResource("6_ceil")
+centered = false
+flip_v = true
+
+[node name="SubfloorDeckLeft" type="Sprite2D" parent="Props" unique_id=2086450338]
+z_index = -3
+position = Vector2(0, 462)
+texture = ExtResource("5_subfloor")
+centered = false
+
+[node name="SubfloorDeckRight" type="Sprite2D" parent="Props" unique_id=24625897]
+z_index = -3
+position = Vector2(1024, 462)
+texture = ExtResource("5_subfloor")
+centered = false
+
+[node name="WakeSiteCoreArt" type="Sprite2D" parent="Props" unique_id=1474262833]
+z_index = -2
+position = Vector2(0, 25)
+texture = ExtResource("3_bg")
+centered = false
+
+[node name="CorridorRightArt" type="Sprite2D" parent="Props" unique_id=33656686]
+z_index = -2
+position = Vector2(976, 43)
+texture = ExtResource("4_corr")
+centered = false
+
+[node name="DoorTerminalLight" type="PointLight2D" parent="Props" unique_id=599557773]
+position = Vector2(1790, 405)
+color = Color(0.3, 0.95, 0.48, 1)
+energy = 0.95
+texture = SubResource("t_term")
+texture_scale = 2.4
+
+[node name="AwakeningSpotlight" type="PointLight2D" parent="Props" unique_id=149667780 groups=["factory_light"]]
+position = Vector2(362, 300)
+color = Color(1, 0.92, 0.68, 1)
+energy = 1.35
+texture = SubResource("t_spot")
+texture_scale = 3.2
+
+[node name="SpotlightDust" type="CPUParticles2D" parent="Props" unique_id=151843934 groups=["factory_beam"]]
+position = Vector2(362, 320)
+amount = 22
+lifetime = 3.2
+emission_shape = 3
+emission_rect_extents = Vector2(75, 125)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 2)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+scale_amount_max = 2.0
+color = Color(1, 0.94, 0.74, 0.55)
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=58946008]
+
+[node name="WakeSiteFloor" type="StaticBody2D" parent="Gameplay" unique_id=1573729016]
+position = Vector2(0, 481)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WakeSiteFloor" unique_id=9302666]
+position = Vector2(1000, 72.5)
+shape = SubResource("r_floor")
+
+[node name="WallLeft" type="StaticBody2D" parent="Gameplay" unique_id=1419327328]
+position = Vector2(-60, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallLeft" unique_id=417432478]
+position = Vector2(30, 400)
+shape = SubResource("r_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="Gameplay" unique_id=433973196]
+position = Vector2(1940, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallRight" unique_id=1231540737]
+position = Vector2(30, 400)
+shape = SubResource("r_wall")
+
+[node name="FactoryCeiling" type="StaticBody2D" parent="Gameplay" unique_id=1392411728]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/FactoryCeiling" unique_id=1221816111]
+position = Vector2(1000, 30)
+shape = SubResource("r_ceil")
+
+[node name="Exits" type="Node2D" parent="." unique_id=103984892]
+
+[node name="ExitRight" type="Area2D" parent="Exits" unique_id=1213723781]
+position = Vector2(1865, 390)
+script = ExtResource("2_exit")
+target_section = "section_2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight" unique_id=1295934090]
+shape = SubResource("rect_exit")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitRight" unique_id=1527376148]
+position = Vector2(45, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight/Blocker" unique_id=2088940497]
+shape = SubResource("RectangleShape2D_invhy")
+disabled = true
+
+[node name="Entries" type="Node2D" parent="." unique_id=201493481]
+
+[node name="start" type="Marker2D" parent="Entries" unique_id=1216064758]
+position = Vector2(362, 481)
+
+[node name="from_right" type="Marker2D" parent="Entries" unique_id=838410181]
+position = Vector2(1760, 479)
+
+[node name="Markers" type="Node2D" parent="." unique_id=1704506144]

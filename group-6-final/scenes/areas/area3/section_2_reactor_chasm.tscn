@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://ugo2q7rs4hbn"]
+
+[ext_resource type="Script" uid="uid://dl80vi0ayw62q" path="res://scripts/section.gd" id="1_sec"]
+[ext_resource type="Script" uid="uid://e468qsetev0x" path="res://scripts/section_exit.gd" id="2_exit"]
+[ext_resource type="Texture2D" uid="uid://bt54l5112wvnq" path="res://assets/area3/section_2_reactor_chasm_bg.png" id="3_bg"]
+[ext_resource type="Script" uid="uid://cgg0gyw7qoonx" path="res://scripts/gate_lever.gd" id="4_lever"]
+
+[sub_resource type="RectangleShape2D" id="r_main_floor"]
+size = Vector2(1640, 161)
+
+[sub_resource type="RectangleShape2D" id="r_tier_a"]
+size = Vector2(440, 18)
+
+[sub_resource type="RectangleShape2D" id="r_tier_b"]
+size = Vector2(440, 18)
+
+[sub_resource type="RectangleShape2D" id="r_wall"]
+size = Vector2(60, 920)
+
+[sub_resource type="RectangleShape2D" id="r_ceil"]
+size = Vector2(1640, 60)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_left"]
+size = Vector2(50, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(24, 220)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_right"]
+size = Vector2(70, 220)
+
+[node name="Section2ReactorChasm" type="Node2D" unique_id=1528073653]
+script = ExtResource("1_sec")
+section_id = "section_3"
+display_name = "Reactor Chasm — Ascent"
+camera_limits = Rect2i(0, 0, 1600, 900)
+
+[node name="Props" type="Node2D" parent="." unique_id=1759925064]
+z_index = -1
+
+[node name="BgArt" type="Sprite2D" parent="Props" unique_id=1144874736]
+z_index = -2
+texture = ExtResource("3_bg")
+centered = false
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=1587847566]
+
+[node name="MainFloor" type="StaticBody2D" parent="Gameplay" unique_id=1235964707]
+position = Vector2(0, 712)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/MainFloor" unique_id=1143085786]
+position = Vector2(800, 139.5)
+shape = SubResource("r_main_floor")
+
+[node name="WalkwayLeft" type="StaticBody2D" parent="Gameplay" unique_id=1273173789]
+position = Vector2(320, 420)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WalkwayLeft" unique_id=1337715304]
+position = Vector2(0, 9)
+shape = SubResource("r_tier_a")
+one_way_collision = true
+
+[node name="WalkwayMid" type="StaticBody2D" parent="Gameplay" unique_id=154691360]
+position = Vector2(800, 550)
+collision_layer = 8
+
+[node name="WalkwayRight" type="StaticBody2D" parent="Gameplay" unique_id=2071849308]
+position = Vector2(1260, 360)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WalkwayRight" unique_id=1900635479]
+position = Vector2(0, 9)
+shape = SubResource("r_tier_b")
+one_way_collision = true
+
+[node name="ConduitLeft" type="StaticBody2D" parent="Gameplay" unique_id=808711388]
+position = Vector2(560, 480)
+
+[node name="ConduitRight" type="StaticBody2D" parent="Gameplay" unique_id=553012504]
+position = Vector2(1040, 480)
+
+[node name="WallLeft" type="StaticBody2D" parent="Gameplay" unique_id=1400389751]
+position = Vector2(-40, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallLeft" unique_id=1314937060]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="Gameplay" unique_id=514294956]
+position = Vector2(1580, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallRight" unique_id=1469358721]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="Ceiling" type="StaticBody2D" parent="Gameplay" unique_id=1758159144]
+position = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/Ceiling" unique_id=1292710724]
+position = Vector2(800, 30)
+shape = SubResource("r_ceil")
+
+[node name="Actors" type="Node2D" parent="." unique_id=2026282155]
+
+[node name="ContainmentLever" type="Area2D" parent="Actors" unique_id=1456409434]
+position = Vector2(1380, 360)
+script = ExtResource("4_lever")
+target_gate_path = NodePath("../../Exits/ExitRight")
+
+[node name="Exits" type="Node2D" parent="." unique_id=391773980]
+
+[node name="ExitLeft" type="Area2D" parent="Exits" unique_id=688134401]
+position = Vector2(25, 620)
+script = ExtResource("2_exit")
+target_section = "section_2_1"
+target_entry = "from_right"
+edge_side = -1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft" unique_id=929425040]
+position = Vector2(0, 39)
+shape = SubResource("rect_exit_left")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitLeft" unique_id=2014300233]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft/Blocker" unique_id=56510862]
+position = Vector2(0, 38)
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="ExitRight" type="Area2D" parent="Exits" unique_id=2042083047]
+position = Vector2(1540, 620)
+script = ExtResource("2_exit")
+target_section = "section_4"
+starts_locked = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight" unique_id=858422726]
+position = Vector2(0, 39)
+shape = SubResource("rect_exit_right")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitRight" unique_id=736565599]
+position = Vector2(40, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitRight/Blocker" unique_id=403953257]
+position = Vector2(0, 40)
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="Entries" type="Node2D" parent="." unique_id=2007798976]
+
+[node name="from_left" type="Marker2D" parent="Entries" unique_id=1030658503]
+position = Vector2(90, 712)
+
+[node name="from_right" type="Marker2D" parent="Entries" unique_id=1134533647]
+position = Vector2(1460, 712)
+
+[node name="Markers" type="Node2D" parent="." unique_id=676596963]
+
+[node name="Turret1" type="Marker2D" parent="Markers" unique_id=1571792762 groups=["enemy_spawn"]]
+position = Vector2(320, 420)
+metadata/enemy_type = "cyber_turret"
+
+[node name="Sentinel1" type="Marker2D" parent="Markers" unique_id=2031860156 groups=["enemy_spawn"]]
+position = Vector2(800, 712)
+metadata/enemy_type = "spire_sentinel"
+
+[node name="Aegis1" type="Marker2D" parent="Markers" unique_id=935681970 groups=["enemy_spawn"]]
+position = Vector2(1240, 712)
+metadata/enemy_type = "aegis_walker"
+
+[node name="Turret2" type="Marker2D" parent="Markers" unique_id=324717130 groups=["enemy_spawn"]]
+position = Vector2(1180, 360)
+metadata/enemy_type = "cyber_turret"

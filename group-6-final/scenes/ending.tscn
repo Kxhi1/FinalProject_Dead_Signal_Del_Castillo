@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ending.gd" id="1_end"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_end")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.06, 0.09, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.65, 1)
+theme_override_font_size = 38
+text = "SIGNAL RESTORED — END OF CYCLE"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.86, 0.94, 1)
+theme_override_font_size = 18
+text = "UNIT-07 HAS REACHED THE SOVEREIGN CORE AND SEVERED THE ARCHITECT'S PROTOCOL.
+ECHO'S FINAL TRANSMISSION FADES INTO DAWN OVER THE DEAD CITY."
+horizontal_alignment = 1
+
+[node name="MenuBtn" type="Button" parent="Center/VBox"]
+layout_mode = 2
+text = "RETURN TO MAIN MENU"

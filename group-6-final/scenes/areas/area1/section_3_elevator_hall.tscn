@@ -1,0 +1,246 @@
+[gd_scene format=3 uid="uid://dqhvd1ln7fe0r"]
+
+[ext_resource type="Script" uid="uid://dl80vi0ayw62q" path="res://scripts/section.gd" id="1_sec"]
+[ext_resource type="Script" uid="uid://e468qsetev0x" path="res://scripts/section_exit.gd" id="2_exit"]
+[ext_resource type="Texture2D" uid="uid://c634s7l8eyc1q" path="res://assets/area1/section_3_bg.png" id="3_bg"]
+[ext_resource type="Texture2D" uid="uid://b372gnu6jtsek" path="res://assets/area1/elevator_cage.png" id="4_elev_tex"]
+[ext_resource type="Script" uid="uid://b4dharo3viva3" path="res://scripts/elevator.gd" id="5_elev"]
+[ext_resource type="Texture2D" uid="uid://cw1ync3yvmvem" path="res://assets/area1/catwalk_platform.png" id="6_plat"]
+
+[sub_resource type="Gradient" id="g_blue"]
+colors = PackedColorArray(0.55, 0.88, 1, 0.85, 0.45, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t_blue"]
+gradient = SubResource("g_blue")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="r_main_floor"]
+size = Vector2(1620, 240)
+
+[sub_resource type="RectangleShape2D" id="r_catwalk_left"]
+size = Vector2(135, 16)
+
+[sub_resource type="RectangleShape2D" id="r_catwalk_right"]
+size = Vector2(215, 16)
+
+[sub_resource type="RectangleShape2D" id="r_bridge_step"]
+size = Vector2(180, 18)
+
+[sub_resource type="RectangleShape2D" id="r_alcove_right"]
+size = Vector2(310, 18)
+
+[sub_resource type="RectangleShape2D" id="r_wall"]
+size = Vector2(60, 920)
+
+[sub_resource type="RectangleShape2D" id="r_ceil"]
+size = Vector2(1620, 60)
+
+[sub_resource type="RectangleShape2D" id="r_elev_floor"]
+size = Vector2(150, 14)
+
+[sub_resource type="RectangleShape2D" id="r_elev_detect"]
+size = Vector2(140, 80)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_left"]
+size = Vector2(50, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blocker"]
+size = Vector2(24, 220)
+
+[sub_resource type="RectangleShape2D" id="rect_exit_up"]
+size = Vector2(100, 150)
+
+[node name="Section3ElevatorHall" type="Node2D" unique_id=1463995781]
+script = ExtResource("1_sec")
+section_id = "section_3"
+display_name = "Factory Escape — Upper Shafts"
+camera_limits = Rect2i(0, 0, 1600, 900)
+
+[node name="Props" type="Node2D" parent="." unique_id=1267367161]
+z_index = -1
+
+[node name="Section3BgArt" type="Sprite2D" parent="Props" unique_id=607277103]
+z_index = -2
+texture = ExtResource("3_bg")
+centered = false
+
+[node name="UpperEscapeGlow" type="PointLight2D" parent="Props" unique_id=1445865534]
+position = Vector2(1215, 185)
+color = Color(0.55, 0.88, 1, 1)
+energy = 1.25
+texture = SubResource("t_blue")
+texture_scale = 2.8
+
+[node name="EscapeLabel" type="Label" parent="Props" unique_id=1198029229]
+offset_left = 1135.0
+offset_top = 110.0
+offset_right = 1295.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.7, 0.9, 1, 0.9)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "SURFACE ACCESS ↑"
+horizontal_alignment = 1
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=128883925]
+
+[node name="MainFloor" type="StaticBody2D" parent="Gameplay" unique_id=189107102]
+position = Vector2(0, 657)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/MainFloor" unique_id=1056333046]
+position = Vector2(800, 120)
+shape = SubResource("r_main_floor")
+
+[node name="UpperCatwalkLeft" type="StaticBody2D" parent="Gameplay" unique_id=1792413725]
+position = Vector2(337, 246)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/UpperCatwalkLeft" unique_id=638347023]
+position = Vector2(0, 8)
+shape = SubResource("r_catwalk_left")
+one_way_collision = true
+
+[node name="UpperCatwalkRight" type="StaticBody2D" parent="Gameplay" unique_id=2082748249]
+position = Vector2(662, 246)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/UpperCatwalkRight" unique_id=760885252]
+position = Vector2(0, 8)
+shape = SubResource("r_catwalk_right")
+one_way_collision = true
+
+[node name="BridgeCatwalk" type="StaticBody2D" parent="Gameplay" unique_id=1701362755]
+position = Vector2(910, 265)
+collision_layer = 8
+
+[node name="Sprite2D" type="Sprite2D" parent="Gameplay/BridgeCatwalk" unique_id=1698113844]
+position = Vector2(0, 11)
+scale = Vector2(0.84, 1)
+texture = ExtResource("6_plat")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/BridgeCatwalk" unique_id=610419353]
+position = Vector2(0, 9)
+shape = SubResource("r_bridge_step")
+one_way_collision = true
+
+[node name="ClimbPillarRight" type="StaticBody2D" parent="Gameplay" unique_id=2090898527]
+position = Vector2(1036, 405)
+
+[node name="UpperAlcoveRight" type="StaticBody2D" parent="Gameplay" unique_id=221155185]
+position = Vector2(1210, 246)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/UpperAlcoveRight" unique_id=1226319295]
+position = Vector2(0, 9)
+shape = SubResource("r_alcove_right")
+one_way_collision = true
+
+[node name="WallLeft" type="StaticBody2D" parent="Gameplay" unique_id=71801357]
+position = Vector2(-20, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallLeft" unique_id=1856565061]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="WallRight" type="StaticBody2D" parent="Gameplay" unique_id=1264630383]
+position = Vector2(1580, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/WallRight" unique_id=1721801915]
+position = Vector2(30, 450)
+shape = SubResource("r_wall")
+
+[node name="FactoryCeiling" type="StaticBody2D" parent="Gameplay" unique_id=1802108657]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/FactoryCeiling" unique_id=35712773]
+position = Vector2(800, 30)
+shape = SubResource("r_ceil")
+
+[node name="Elevator" type="AnimatableBody2D" parent="Gameplay" unique_id=337137450]
+position = Vector2(480, 657)
+collision_layer = 8
+script = ExtResource("5_elev")
+bottom_y = 657.0
+top_y = 246.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Gameplay/Elevator" unique_id=840347222]
+z_index = -1
+position = Vector2(0, -68)
+texture = ExtResource("4_elev_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/Elevator" unique_id=1082335816]
+position = Vector2(0, 7)
+shape = SubResource("r_elev_floor")
+one_way_collision = true
+
+[node name="RiderDetector" type="Area2D" parent="Gameplay/Elevator" unique_id=847953931]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gameplay/Elevator/RiderDetector" unique_id=2016709010]
+position = Vector2(0, -40)
+shape = SubResource("r_elev_detect")
+
+[node name="Exits" type="Node2D" parent="." unique_id=2095998633]
+
+[node name="ExitLeft" type="Area2D" parent="Exits" unique_id=505019804]
+position = Vector2(85, 565)
+script = ExtResource("2_exit")
+target_section = "section_2_1"
+target_entry = "from_right"
+edge_side = -1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft" unique_id=1842944195]
+shape = SubResource("rect_exit_left")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitLeft" unique_id=282311474]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitLeft/Blocker" unique_id=1011722389]
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="ExitUpToSurface" type="Area2D" parent="Exits" unique_id=280767024]
+position = Vector2(1215, 175)
+script = ExtResource("2_exit")
+target_section = "section_4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitUpToSurface" unique_id=910594432]
+shape = SubResource("rect_exit_up")
+
+[node name="Blocker" type="StaticBody2D" parent="Exits/ExitUpToSurface" unique_id=1431385525]
+position = Vector2(45, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exits/ExitUpToSurface/Blocker" unique_id=68854542]
+shape = SubResource("RectangleShape2D_blocker")
+disabled = true
+
+[node name="Entries" type="Node2D" parent="." unique_id=2096057954]
+
+[node name="from_left" type="Marker2D" parent="Entries" unique_id=1231543965]
+position = Vector2(180, 657)
+
+[node name="from_right" type="Marker2D" parent="Entries" unique_id=1573899395]
+position = Vector2(1150, 244)
+
+[node name="Markers" type="Node2D" parent="." unique_id=651702070]
+
+[node name="Worker1" type="Marker2D" parent="Markers" unique_id=360024009 groups=["enemy_spawn"]]
+position = Vector2(860, 657)
+metadata/enemy_type = "broken_worker"
+
+[node name="Crawler1" type="Marker2D" parent="Markers" unique_id=2022023515 groups=["enemy_spawn"]]
+position = Vector2(1150, 657)
+metadata/enemy_type = "scrap_crawler"
+
+[node name="Worker2" type="Marker2D" parent="Markers" unique_id=656495231 groups=["enemy_spawn"]]
+position = Vector2(1340, 657)
+metadata/enemy_type = "broken_worker"
+
+[node name="CrawlerUpper" type="Marker2D" parent="Markers" unique_id=180297109 groups=["enemy_spawn"]]
+position = Vector2(675, 246)
+metadata/enemy_type = "scrap_crawler"

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d4djcimvfo1bt"]
+
+[ext_resource type="Script" uid="uid://c5mrr2xf2rdvy" path="res://scripts/area2_dead_city.gd" id="1_area2"]
+[ext_resource type="PackedScene" uid="uid://drro51nyomvme" path="res://scenes/player/player.tscn" id="2_player"]
+
+[sub_resource type="Gradient" id="g_blue"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="t_blue"]
+gradient = SubResource("g_blue")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Area2DeadCity" type="Node2D" unique_id=288727181]
+script = ExtResource("1_area2")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2101250842]
+color = Color(0.8, 0.84, 0.9, 1)
+
+[node name="MoonLight" type="DirectionalLight2D" parent="." unique_id=423363546]
+color = Color(0.75, 0.88, 1, 1)
+energy = 0.25
+
+[node name="Sections" type="Node2D" parent="." unique_id=945058751]
+
+[node name="Gameplay" type="Node2D" parent="." unique_id=292169033]
+
+[node name="Player" parent="Gameplay" unique_id=1795322612 instance=ExtResource("2_player")]
+
+[node name="Actors" type="Node2D" parent="." unique_id=876406501]
+
+[node name="Echo" type="Node2D" parent="Actors" unique_id=237686152]
+position = Vector2(220, 660)
+
+[node name="Body" type="Polygon2D" parent="Actors/Echo" unique_id=902758085]
+color = Color(0.55, 0.8, 1, 0.5)
+polygon = PackedVector2Array(-4, -54, 4, -54, 5, -47, -5, -47, -8, -44, 8, -44, 9, -24, 5, -2, -5, -2, -9, -24)
+
+[node name="Glitch" type="CPUParticles2D" parent="Actors/Echo" unique_id=1636622946]
+position = Vector2(0, -26)
+amount = 14
+lifetime = 1.2
+emission_shape = 3
+emission_rect_extents = Vector2(9, 26)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 28.0
+scale_amount_max = 2.5
+color = Color(0.6, 0.85, 1, 0.85)
+
+[node name="Glow" type="PointLight2D" parent="Actors/Echo" unique_id=1875631439]
+position = Vector2(0, -28)
+color = Color(0.55, 0.8, 1, 1)
+energy = 0.7
+texture = SubResource("t_blue")
+texture_scale = 1.4
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=868795172]
+layer = 60
+
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=888452436]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
